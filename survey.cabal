@@ -1,0 +1,43 @@
+cabal-version: >= 1.2
+
+name: survey
+version: 2021
+
+build-type: Simple
+
+executable survey
+  build-depends:
+    base
+    , aeson
+    , aeson-pretty
+    , bytestring
+    , cassava
+    , containers
+    , directory
+    , filepath
+    , lucid
+    , text
+    , time
+    , vector
+  ghc-options:
+    -Weverything
+    -Wno-all-missed-specialisations
+    -Wno-implicit-prelude
+    -Wno-missing-deriving-strategies
+    -Wno-missing-export-lists
+    -Wno-missing-safe-haskell-mode
+    -Wno-prepositive-qualified-module
+    -Wno-safe
+    -Wno-unsafe
+  main-is: HW_Main.hs
+  other-modules:
+    HW_Answer
+    HW_Bag
+    HW_Choice
+    HW_Other
+    HW_Question
+    HW_Response
+    HW_Section
+    HW_Singleton
+    HW_Survey
+    HW_Timestamp
