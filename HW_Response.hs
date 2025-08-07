@@ -6,6 +6,7 @@ import qualified Data.Aeson as Aeson
 import qualified Data.Aeson.Types as Aeson
 import qualified Data.Char as Char
 import qualified Data.Csv as Csv
+import qualified Data.String as String
 import qualified Data.Text as Text
 import qualified Data.Text.Encoding as Text
 import qualified Data.Vector as Vector
@@ -825,16 +826,16 @@ fields =
   ]
 
 required :: Aeson.FromJSON a => Aeson.Object -> String -> Aeson.Parser a
-required object key = object Aeson..: Text.pack key
+required object key = object Aeson..: String.fromString key
 
 optional :: Aeson.FromJSON a => Aeson.Object -> String -> Aeson.Parser (Maybe a)
-optional object key = object Aeson..:? Text.pack key
+optional object key = object Aeson..:? String.fromString key
 
 withDefault :: a -> Aeson.Parser (Maybe a) -> Aeson.Parser a
 withDefault = flip (Aeson..!=)
 
 pair :: Aeson.ToJSON a => String -> a -> Aeson.Pair
-pair key value = Text.pack key Aeson..= value
+pair key value = String.fromString key Aeson..= value
 
 field :: Csv.ToField b => String -> (a -> b) -> (Csv.Name, a -> Csv.Field)
 field name f = (Text.encodeUtf8 $ Text.pack name, Csv.toField . f)
